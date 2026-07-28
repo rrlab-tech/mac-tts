@@ -1,5 +1,6 @@
-# 编译产物
+# Compiled binaries
 tts_pipe
+stt_pipe
 
 # Dart (rrtts 子项目)
 .dart_tool/
