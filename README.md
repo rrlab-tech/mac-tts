@@ -187,35 +187,27 @@ MIT.
 ### How It Works
 
 1. **DeepSeek reads the novel** — first 1–3 chapters for character detection, then each chapter for sentence-level annotation
-2. **Voice assignment** — DeepSeek matches characters to voices from a **multi-engine voice pool**:
-   - **Qwen3-TTS-Flash**: 41 voices covering female/male/elderly/children/dialect
-   - **火山引擎** (Volcano Engine): 弯弯小何, 阿彬, 爽快思思, 温暖阿虎
-   - **科大讯飞** (iFlytek): 小燕, 小露, 许久, 小婧
-   - **MiniMax**: 新闻女声, 沉稳高管, Expressive Narrator
-   - **腾讯云** (Tencent): 智菊, 智斌, 智瑜, 智云, 智希
-   - **Mac 系统音色** (macOS Premium): Yun, 月, 莉莉, 黎潋, 瀚, 盼盼(四川话)
-   - 用户可自行扩展更多引擎和音色——任何注册到 APP 的音色都可以参与配音
+2. **Voice assignment** — matches 41 voice timbres (Qwen3-TTS-Flash) to characters by age, gender, and personality:
+   - Female: Cherry (sweet girl), Serena (warm narrator), Vivian (cool and dominant), Bellona (commanding warrior) …
+   - Male: Ethan (bright youth), Andre (mature baritone), Vincent (solemn elder), Neil (narrator baritone) …
+   - Elderly: Eldric Sage (gravelly wisdom), Arthur (gentle old man), Ebona (raspy witch)
+   - Children: Bella (little girl), Pip (little boy), Mochi (soft toddler)
+   - Dialect: Dylan (Beijing), Jada (Shanghai), Sunny (Sichuan), Rocky (Cantonese) …
 3. **Per-sentence voice routing** — output: `[{voice_id, text, emotion}]` — every line gets the right voice with the right emotion
-4. **Multi-engine TTS renders** — each segment synthesized by its assigned engine, streamed or cached
+4. **Qwen TTS renders** — each segment synthesized with the assigned voice, streamed or cached for playback
 
 ### Architecture
 
 ```
-小说文本 → DeepSeek (角色识别 + 音色分配) → DubAnnotation JSON
-                                                  ↓
-                              [{voice: "Vincent", text: "放肆！", emotion: "愤怒"},
-                               {voice: "Serena",  text: "他转身离开..."}]
-                                                  ↓
-                              多引擎 TTS 池 → 音频流
-                              ├── Qwen3-TTS-Flash (41 音色)
-                              ├── 火山引擎 (4 音色)
-                              ├── MiniMax (3 音色)
-                              ├── 科大讯飞 (4 音色)
-                              ├── 腾讯云 (5 音色)
-                              └── Mac 系统音色 (6 音色)
+Novel Text → DeepSeek (role detection + voice assignment) → DubAnnotation JSON
+                                                              ↓
+                                          [{voice: "Vincent", text: "放肆！", emotion: "愤怒"},
+                                           {voice: "Serena",  text: "他转身离开..."}]
+                                                              ↓
+                                          Qwen3-TTS-Flash (41 voices) → audio stream
 ```
 
-**Key insight**: 多角色配音本质是一个**音色分配问题**。只要 APP 注册了足够多的音色（跨引擎不限），DeepSeek 负责任务「谁在说话、该用哪个音色、什么情绪」，背后是哪个 TTS 引擎渲染对配音流程透明。音色越多，角色辨识度越高，不需要人工选角。
+**Key insight**: multi-role dubbing reduces to a **voice-assignment problem**. With 41 timbres covering all age/gender categories, DeepSeek handles the semantic understanding (who is speaking? what emotion?) while Qwen3-TTS-Flash provides the vocal range. No manual casting needed.
 
 ### Related Projects
 
