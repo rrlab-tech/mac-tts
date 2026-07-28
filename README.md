@@ -180,6 +180,44 @@ dart run bin/rrtts.dart -f README.md --voice=Yun
 
 MIT.
 
+## Multi-Role Audiobook Dubbing (Juhoushu)
+
+`mac-tts` provides the **system-level TTS pipe** for macOS. But the real magic happens one layer up — in the [Juhoushu](https://github.com/rrlab-tech/juhoushu) (剧后书) app, which adds **AI-powered multi-role dubbing**:
+
+### How It Works
+
+1. **DeepSeek reads the novel** — first 1–3 chapters for character detection, then each chapter for sentence-level annotation
+2. **Voice assignment** — matches 41 voice timbres (Qwen3-TTS-Flash) to characters by age, gender, and personality:
+   - Female: Cherry (sweet girl), Serena (warm narrator), Vivian (cool and dominant), Bellona (commanding warrior) …
+   - Male: Ethan (bright youth), Andre (mature baritone), Vincent (solemn elder), Neil (narrator baritone) …
+   - Elderly: Eldric Sage (gravelly wisdom), Arthur (gentle old man), Ebona (raspy witch)
+   - Children: Bella (little girl), Pip (little boy), Mochi (soft toddler)
+   - Dialect: Dylan (Beijing), Jada (Shanghai), Sunny (Sichuan), Rocky (Cantonese) …
+3. **Per-sentence voice routing** — output: `[{voice_id, text, emotion}]` — every line gets the right voice with the right emotion
+4. **Qwen TTS renders** — each segment synthesized with the assigned voice, streamed or cached for playback
+
+### Architecture
+
+```
+Novel Text → DeepSeek (role detection + voice assignment) → DubAnnotation JSON
+                                                              ↓
+                                          [{voice: "Vincent", text: "放肆！", emotion: "愤怒"},
+                                           {voice: "Serena",  text: "他转身离开..."}]
+                                                              ↓
+                                          Qwen3-TTS-Flash (41 voices) → audio stream
+```
+
+**Key insight**: multi-role dubbing reduces to a **voice-assignment problem**. With 41 timbres covering all age/gender categories, DeepSeek handles the semantic understanding (who is speaking? what emotion?) while Qwen3-TTS-Flash provides the vocal range. No manual casting needed.
+
+### Related Projects
+
+| Project | Role |
+|---------|------|
+| `mac-tts` | System TTS pipe (Mac Premium voices) |
+| [Juhoushu](https://github.com/rrlab-tech/juhoushu) | Full audiobook app with AI dubbing |
+
+---
+
 ## Origin
 
 Extracted from [Juhoushu](https://github.com/rrlab-tech/juhoushu) macOS voice modules.
