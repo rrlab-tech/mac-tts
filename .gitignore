@@ -1,0 +1,16 @@
+# 编译产物
+tts_pipe
+
+# Dart (rrtts 子项目)
+.dart_tool/
+rrtts/.packages
+rrtts/build/
+rrtts/pubspec.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# macOS
+.DS_Store

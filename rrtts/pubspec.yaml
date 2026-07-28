@@ -1,0 +1,20 @@
+name: rrtts
+description: macOS 原生中文 TTS CLI — AVSpeechSynthesizer PCM 管道，零磁盘 IO
+version: 0.1.0
+homepage: https://github.com/rrlab/rrtts
+repository: https://github.com/rrlab/rrtts
+license: MIT
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  args: ^2.6.0
+  path: ^1.9.1
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0
+
+executables:
+  rrtts: rrtts
