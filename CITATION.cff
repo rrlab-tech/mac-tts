@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Rui
+    given-names: Rodney
+    orcid: "https://orcid.org/0009-0004-3898-4655"
+title: "macOS Voice Toolkit: Pipe-based TTS + STT"
+version: 1.0.0
+date-released: "2026-07-28"
+license: MIT
+url: "https://github.com/rrlab-tech/mac-tts"
+abstract: "Turn every built-in Mac voice into a Unix pipe filter. Zero disk I/O, zero GPU, pure CPU inference TTS and STT toolkit."
